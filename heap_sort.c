@@ -25,3 +25,20 @@ void heapify(int arr[], int n, int i) {
         heapify(arr, n, maior);
     }
 }
+
+void construirHeap(int arr[], int n) {
+    // Começa do último nó não folha e aplica heapify para cada nó
+    for (int i = n / 2 - 1; i >= 0; i--)
+        heapify(arr, n, i);
+}
+
+void heapSort(int arr[], int n) {
+    construirHeap(arr, n);
+    // Um a um, extrai elementos do heap
+    for (int i = n - 1; i > 0; i--) {
+        // Move a raiz para o final
+        swap(&arr[0], &arr[i]);
+        // Chama heapify para o heap reduzido
+        heapify(arr, i, 0);
+    }
+}

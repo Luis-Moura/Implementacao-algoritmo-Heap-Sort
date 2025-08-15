@@ -42,3 +42,25 @@ void heapSort(int arr[], int n) {
         heapify(arr, i, 0);
     }
 }
+
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    printf("\n");
+}
+
+int main() {
+    // Exemplo de vetor desordenado
+    int arr[] = {12, 11, 13, 5, 55, 7, 42, 42};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    printf("Vetor original: ");
+    printArray(arr, n);
+
+    heapSort(arr, n);
+
+    printf("Vetor ordenado: ");
+    printArray(arr, n);
+
+    return 0;
+}
